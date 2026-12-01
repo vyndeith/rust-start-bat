@@ -7,29 +7,25 @@ setlocal enabledelayedexpansion
 for /f "skip=2 tokens=2,*" %%a in ('reg query "HKCU\Software\Valve\Steam" /v SteamPath 2^>nul') do set "STEAM=%%b"
 set "STEAM=%STEAM:/=\%"
 
-for /f %%C in ('powershell -command "(Get-WmiObject Win32_ComputerSystem).NumberOfLogicalProcessors"') do set "LOGICAL=%%C"
-set /a MAXTHREADS=%LOGICAL% - 2
-
 set "RUST="
 
-for /f tokens^=2^,4^ delims^=^" %%a in ('type "%STEAM%\steamapps\libraryfolders.vdf" ^| findstr /i "path"') do (
-  if /i "%%a"=="path" (
-    set "libpath=%%b"
+for /f "tokens=1,*" %%a in ('type "%STEAM%\steamapps\libraryfolders.vdf" ^| findstr /i "path"') do (
+  if /i "%%~a"=="path" (
+    set "libpath=%%~b"
     set "libpath=!libpath:/=\!"
     if exist "!libpath!\steamapps\common\Rust\Rust.exe" set "RUST=!libpath!\steamapps\common\Rust\Rust.exe"
   )
 )
+
 ::================================
 if defined RUST (
   start "" "%RUST%" ^
   -steam ^
-  -client.headlerp 5 ^
+  -client.headlerp 1000 ^
   -gc.incremental_milliseconds 1 ^
   -texture.memory_vram_factor 2 ^
-  -graphics.maxqueuedframes 0 ^
-  -global.maxthreads %MAXTHREADS% ^
-  -grass.maxthreads 1 ^
-  -grass.refresh_budget 0.1 ^
+  -graphics.maxqueuedframes 3 ^
+  -grass.refresh_budget 0 ^
   -shadowcaching.enabled 0 ^
   -decal.capacity 0 ^
   -decal.limit 8 ^
