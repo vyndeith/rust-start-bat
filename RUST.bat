@@ -22,40 +22,32 @@ if defined RUST (
   start "" "%RUST%" ^
   -steam ^
   -client.headlerp 1000 ^
-  -gc.incremental_milliseconds 1 ^
-  -texture.memory_vram_factor 2 ^
-  -graphics.maxqueuedframes 3 ^
-  -grass.refresh_budget 0 ^
-  -shadowcaching.enabled 0 ^
-  -decal.capacity 0 ^
-  -decal.limit 8 ^
-  -decal.cache 0 ^
-  -decal.instancing 1 ^
+  -graphics.branding 0 ^
+  -console.erroroverlay 0 ^
+  -grass.quality 0 ^
+  -grass.shadow_distance_ratio 0 ^
   -effects.maxgibs 0 ^
   -effects.maxgibdist 0 ^
-  -effects.maxgiblife 0 ^
+  -effects.creationeffects 0 ^
+  -player.footik 0 ^
   -player.cold_breath 0 ^
   -player.eye_blinking 0 ^
   -player.eye_movement 0 ^
   -legs.enablelegs 0 ^
-  -particle.ik 0 ^
   -ai.maxgroundaligndist 1 ^
-  -npcwalkanimation.framebudgetms 0 ^
-  -playercull.enabled 1 ^
-  -culling.toggle 1 ^
-  -culling.entitymaxdist 350 ^
-  -culling.entityupdaterate 3 ^
-  -culling.entityminshadowculldist 2 ^
-  -culling.envmindist 5 ^
+  -npcwalkanimation.framebudgetms 0.05 ^
+  -birdflockswarm.framebudgetms 0.05 ^
+  -crabswarm.framebudgetms 0.05 ^
+  -jellyfishswarm.framebudgetms 0.05 ^
+  -seagullgroupbirds.framebudgetms 0.05 ^
   -render.building_blocked_preview_distance 50 ^
-  -nobuildzonematerialcontroller.setstrengthday 0 ^
-  -nobuildzonematerialcontroller.setstrengthnight 0 ^
-  -nobuildzonematerialcontroller.setheight 10 ^
-  -graphics.branding 0 ^
-  -console.erroroverlay 0 ^
-  -client.cached_browser_parallel 0 ^
   -signage.texturerequestdistance 20 ^
-  -instruments.processsustainpedal 0
+  -carvablepumpkin.texturerequestdistance 20 ^
+  -tattoo.maxloaded 4 ^
+  -tattoo.fullresdistance 0 ^
+  -rottingflies.hide 1 ^
+  -store.preloadweeklyskins 0 ^
+  -rgbeffects.enabled 0
 ) else (
   echo Rust.exe not found
   pause
